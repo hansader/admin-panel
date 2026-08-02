@@ -1,0 +1,154 @@
+<%- include('../partials/header') %>
+            <div class="page-header">
+              <h3 class="page-title">
+                <span class="page-title-icon bg-gradient-primary text-white me-2">
+                  <i class="mdi mdi-home"></i>
+                </span> Dashboard
+              </h3>
+              <nav aria-label="breadcrumb">
+                <ul class="breadcrumb">
+                  <li class="breadcrumb-item active" aria-current="page">
+                    <span></span>Overview <i class="mdi mdi-alert-circle-outline icon-sm text-primary align-middle"></i>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+            <div class="row">
+              <div class="col-md-4 col-xl-2 stretch-card grid-margin">
+                <div class="card bg-gradient-danger card-img-holder text-white">
+                  <div class="card-body">
+                    <img src="/assets/images/dashboard/circle.svg" class="card-img-absolute" alt="circle-image" />
+                    <h4 class="font-weight-normal mb-3">Admins <i class="mdi mdi-account-multiple mdi-24px float-end"></i></h4>
+                    <h2 class="mb-0"><%= stats.totalAdmins %></h2>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 col-xl-2 stretch-card grid-margin">
+                <div class="card bg-gradient-info card-img-holder text-white">
+                  <div class="card-body">
+                    <img src="/assets/images/dashboard/circle.svg" class="card-img-absolute" alt="circle-image" />
+                    <h4 class="font-weight-normal mb-3">Categories <i class="mdi mdi-shape mdi-24px float-end"></i></h4>
+                    <h2 class="mb-0"><%= stats.totalCategories %></h2>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 col-xl-2 stretch-card grid-margin">
+                <div class="card bg-gradient-success card-img-holder text-white">
+                  <div class="card-body">
+                    <img src="/assets/images/dashboard/circle.svg" class="card-img-absolute" alt="circle-image" />
+                    <h4 class="font-weight-normal mb-3">Sub Categories <i class="mdi mdi-shape-outline mdi-24px float-end"></i></h4>
+                    <h2 class="mb-0"><%= stats.totalSubCategories %></h2>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 col-xl-2 stretch-card grid-margin">
+                <div class="card bg-gradient-warning card-img-holder text-white">
+                  <div class="card-body">
+                    <img src="/assets/images/dashboard/circle.svg" class="card-img-absolute" alt="circle-image" />
+                    <h4 class="font-weight-normal mb-3">Extra Sub Cat. <i class="mdi mdi-shape-plus mdi-24px float-end"></i></h4>
+                    <h2 class="mb-0"><%= stats.totalExtraSubCategories %></h2>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 col-xl-2 stretch-card grid-margin">
+                <div class="card bg-gradient-primary card-img-holder text-white">
+                  <div class="card-body">
+                    <img src="/assets/images/dashboard/circle.svg" class="card-img-absolute" alt="circle-image" />
+                    <h4 class="font-weight-normal mb-3">Products <i class="mdi mdi-package-variant mdi-24px float-end"></i></h4>
+                    <h2 class="mb-0"><%= stats.totalProducts %></h2>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 col-xl-2 stretch-card grid-margin">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="font-weight-normal mb-3">Profile <i class="mdi mdi-account-circle mdi-24px float-end text-primary"></i></h4>
+                    <h6 class="mb-0 text-truncate"><%= currentUser.name %></h6>
+                    <p class="text-muted text-small text-capitalize mb-0"><%= currentUser.role %></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-12 grid-margin">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Recent Products</h4>
+                    <div class="table-responsive">
+                      <table class="table">
+                        <thead>
+                          <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th>Added On</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <% if (recentProducts.length === 0) { %>
+                          <tr><td colspan="6" class="text-center text-muted">No products added yet.</td></tr>
+                          <% } %>
+                          <% recentProducts.forEach(function(p) { %>
+                          <tr>
+                            <td>
+                              <img src="<%= p.images && p.images[0] ? p.images[0] : '/assets/images/faces/face1.jpg' %>" class="me-2" style="width:32px;height:32px;object-fit:cover;border-radius:4px;" alt="image"> <%= p.name %>
+                            </td>
+                            <td><%= p.category ? p.category.name : '-' %></td>
+                            <td>$<%= p.price %></td>
+                            <td><%= p.stock %></td>
+                            <td>
+                              <label class="badge <%= p.status === 'active' ? 'badge-gradient-success' : 'badge-gradient-danger' %>"><%= p.status.toUpperCase() %></label>
+                            </td>
+                            <td><%= new Date(p.createdAt).toDateString() %></td>
+                          </tr>
+                          <% }); %>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-12 grid-margin">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Recent Admin Activity</h4>
+                    <div class="table-responsive">
+                      <table class="table">
+                        <thead>
+                          <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Joined</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <% if (recentAdmins.length === 0) { %>
+                          <tr><td colspan="5" class="text-center text-muted">No admin activity yet.</td></tr>
+                          <% } %>
+                          <% recentAdmins.forEach(function(a) { %>
+                          <tr>
+                            <td>
+                              <img src="<%= a.profileImage || '/assets/images/avatar/face1.jpg' %>" class="me-2" style="width:28px;height:28px;object-fit:cover;border-radius:50%;" alt="image"> <%= a.name %>
+                            </td>
+                            <td><%= a.email %></td>
+                            <td class="text-capitalize"><%= a.role %></td>
+                            <td>
+                              <label class="badge <%= a.status === 'active' ? 'badge-gradient-success' : 'badge-gradient-danger' %>"><%= a.status.toUpperCase() %></label>
+                            </td>
+                            <td><%= new Date(a.createdAt).toDateString() %></td>
+                          </tr>
+                          <% }); %>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,108 @@
+<%- include('../partials/header') %>
+            <div class="page-header">
+              <h3 class="page-title">
+                <span class="page-title-icon bg-gradient-primary text-white me-2">
+                  <i class="mdi mdi-package-variant"></i>
+                </span> Manage Products
+              </h3>
+              <a href="/products/add" class="btn btn-gradient-primary">+ Add Product</a>
+            </div>
+            <div class="row">
+              <div class="col-12 grid-margin">
+                <div class="card">
+                  <div class="card-body">
+                    <form method="GET" action="/products" class="row g-2 mb-3 align-items-center">
+                      <div class="col-md-4">
+                        <input type="text" name="search" class="form-control" placeholder="Search by name, SKU or brand" value="<%= search %>">
+                      </div>
+                      <div class="col-md-3">
+                        <select name="category" class="form-select">
+                          <option value="">All Categories</option>
+                          <% categories.forEach(function(c) { %>
+                          <option value="<%= c._id %>" <%= categoryFilter === String(c._id) ? 'selected' : '' %>><%= c.name %></option>
+                          <% }); %>
+                        </select>
+                      </div>
+                      <div class="col-md-2">
+                        <select name="status" class="form-select">
+                          <option value="">All Status</option>
+                          <option value="active" <%= statusFilter === 'active' ? 'selected' : '' %>>Active</option>
+                          <option value="inactive" <%= statusFilter === 'inactive' ? 'selected' : '' %>>Inactive</option>
+                        </select>
+                      </div>
+                      <div class="col-md-2">
+                        <select name="sort" class="form-select">
+                          <option value="newest" <%= sortKey === 'newest' ? 'selected' : '' %>>Newest First</option>
+                          <option value="oldest" <%= sortKey === 'oldest' ? 'selected' : '' %>>Oldest First</option>
+                          <option value="price_low" <%= sortKey === 'price_low' ? 'selected' : '' %>>Price: Low-High</option>
+                          <option value="price_high" <%= sortKey === 'price_high' ? 'selected' : '' %>>Price: High-Low</option>
+                          <option value="name_az" <%= sortKey === 'name_az' ? 'selected' : '' %>>Name: A-Z</option>
+                          <option value="name_za" <%= sortKey === 'name_za' ? 'selected' : '' %>>Name: Z-A</option>
+                          <option value="stock_low" <%= sortKey === 'stock_low' ? 'selected' : '' %>>Stock: Low First</option>
+                        </select>
+                      </div>
+                      <div class="col-md-1">
+                        <button class="btn btn-outline-primary w-100" type="submit"><i class="mdi mdi-magnify"></i></button>
+                      </div>
+                    </form>
+                    <div class="table-responsive">
+                      <table class="table">
+                        <thead>
+                          <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>SKU</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Discount</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <% if (products.length === 0) { %>
+                          <tr><td colspan="9" class="text-center text-muted">No products found.</td></tr>
+                          <% } %>
+                          <% products.forEach(function(p) { %>
+                          <tr>
+                            <td><img src="<%= p.images && p.images[0] ? p.images[0] : '/assets/images/samples/e-commerce.png' %>" style="width:44px;height:44px;object-fit:cover;border-radius:4px;" alt="image"></td>
+                            <td><%= p.name %><br><small class="text-muted"><%= p.brand %></small></td>
+                            <td><%= p.sku %></td>
+                            <td><%= p.category ? p.category.name : '-' %></td>
+                            <td>$<%= p.price.toFixed(2) %></td>
+                            <td><%= p.discount %>%</td>
+                            <td>
+                              <% if (p.stock <= 0) { %>
+                                <span class="badge badge-gradient-danger">Out of stock</span>
+                              <% } else if (p.stock < 10) { %>
+                                <span class="badge badge-gradient-warning"><%= p.stock %> left</span>
+                              <% } else { %>
+                                <%= p.stock %>
+                              <% } %>
+                            </td>
+                            <td>
+                              <form action="/products/<%= p._id %>/status?_method=PATCH" method="POST" class="d-inline">
+                                <input type="hidden" name="_method" value="PATCH">
+                                <button type="submit" class="badge border-0 <%= p.status === 'active' ? 'badge-gradient-success' : 'badge-gradient-danger' %>" style="cursor:pointer;"><%= p.status.toUpperCase() %></button>
+                              </form>
+                            </td>
+                            <td class="text-nowrap">
+                              <a href="/products/view/<%= p._id %>" class="btn btn-sm btn-outline-info me-1"><i class="mdi mdi-eye"></i></a>
+                              <a href="/products/edit/<%= p._id %>" class="btn btn-sm btn-outline-primary me-1"><i class="mdi mdi-pencil"></i></a>
+                              <form action="/products/<%= p._id %>?_method=DELETE" method="POST" class="d-inline js-delete-form">
+                                <input type="hidden" name="_method" value="DELETE">
+                                <button type="submit" class="btn btn-sm btn-outline-danger"><i class="mdi mdi-delete"></i></button>
+                              </form>
+                            </td>
+                          </tr>
+                          <% }); %>
+                        </tbody>
+                      </table>
+                    </div>
+                    <%- include('../partials/pagination', { extraQuery: (search ? '&search=' + search : '') + (categoryFilter ? '&category=' + categoryFilter : '') + (statusFilter ? '&status=' + statusFilter : '') + '&sort=' + sortKey }) %>
+                  </div>
+                </div>
+              </div>
+            </div>
+<%- include('../partials/footer') %>

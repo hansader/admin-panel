@@ -1,0 +1,23 @@
+<%- include('../partials/header') %>
+            <div class="page-header">
+              <h3 class="page-title">
+                <span class="page-title-icon bg-gradient-primary text-white me-2">
+                  <i class="mdi mdi-shape"></i>
+                </span> Category Details
+              </h3>
+              <a href="/categories" class="btn btn-outline-secondary">Back to List</a>
+            </div>
+            <div class="row">
+              <div class="col-md-6 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body text-center">
+                    <img src="<%= category.image || '/assets/images/samples/e-commerce.png' %>" style="width:120px;height:120px;object-fit:cover;border-radius:8px;" class="mb-3" alt="image">
+                    <h4><%= category.name %></h4>
+                    <p class="text-muted"><%= category.description %></p>
+                    <label class="badge <%= category.status === 'active' ? 'badge-gradient-success' : 'badge-gradient-danger' %>"><%= category.status.toUpperCase() %></label>
+                    <p class="text-muted mt-3 mb-0">Created: <%= new Date(category.createdAt).toDateString() %></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+<%- include('../partials/footer') %>

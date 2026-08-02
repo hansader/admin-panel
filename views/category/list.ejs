@@ -1,0 +1,64 @@
+<%- include('../partials/header') %>
+            <div class="page-header">
+              <h3 class="page-title">
+                <span class="page-title-icon bg-gradient-primary text-white me-2">
+                  <i class="mdi mdi-shape"></i>
+                </span> Manage Categories
+              </h3>
+              <a href="/categories/add" class="btn btn-gradient-primary">+ Add Category</a>
+            </div>
+            <div class="row">
+              <div class="col-12 grid-margin">
+                <div class="card">
+                  <div class="card-body">
+                    <form method="GET" action="/categories" class="d-flex mb-3" style="max-width:350px;">
+                      <input type="text" name="search" class="form-control me-2" placeholder="Search category" value="<%= search %>">
+                      <button class="btn btn-outline-primary" type="submit"><i class="mdi mdi-magnify"></i></button>
+                    </form>
+                    <div class="table-responsive">
+                      <table class="table">
+                        <thead>
+                          <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <% if (categories.length === 0) { %>
+                          <tr><td colspan="6" class="text-center text-muted">No categories found.</td></tr>
+                          <% } %>
+                          <% categories.forEach(function(c) { %>
+                          <tr>
+                            <td><img src="<%= c.image || '/assets/images/samples/e-commerce.png' %>" style="width:40px;height:40px;object-fit:cover;border-radius:4px;" alt="image"></td>
+                            <td><%= c.name %></td>
+                            <td><%= (c.description || '').substring(0, 60) %></td>
+                            <td>
+                              <form action="/categories/<%= c._id %>/status?_method=PATCH" method="POST" class="d-inline">
+                                <input type="hidden" name="_method" value="PATCH">
+                                <button type="submit" class="badge border-0 <%= c.status === 'active' ? 'badge-gradient-success' : 'badge-gradient-danger' %>" style="cursor:pointer;"><%= c.status.toUpperCase() %></button>
+                              </form>
+                            </td>
+                            <td><%= new Date(c.createdAt).toDateString() %></td>
+                            <td>
+                              <a href="/categories/view/<%= c._id %>" class="btn btn-sm btn-outline-info me-1"><i class="mdi mdi-eye"></i></a>
+                              <a href="/categories/edit/<%= c._id %>" class="btn btn-sm btn-outline-primary me-1"><i class="mdi mdi-pencil"></i></a>
+                              <form action="/categories/<%= c._id %>?_method=DELETE" method="POST" class="d-inline js-delete-form">
+                                <input type="hidden" name="_method" value="DELETE">
+                                <button type="submit" class="btn btn-sm btn-outline-danger"><i class="mdi mdi-delete"></i></button>
+                              </form>
+                            </td>
+                          </tr>
+                          <% }); %>
+                        </tbody>
+                      </table>
+                    </div>
+                    <%- include('../partials/pagination', { extraQuery: search ? '&search=' + search : '' }) %>
+                  </div>
+                </div>
+              </div>
+            </div>
+<%- include('../partials/footer') %>

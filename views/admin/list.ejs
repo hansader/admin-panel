@@ -1,0 +1,66 @@
+<%- include('../partials/header') %>
+            <div class="page-header">
+              <h3 class="page-title">
+                <span class="page-title-icon bg-gradient-primary text-white me-2">
+                  <i class="mdi mdi-account-multiple"></i>
+                </span> Manage Admins
+              </h3>
+              <a href="/admins/add" class="btn btn-gradient-primary">+ Add Admin</a>
+            </div>
+            <div class="row">
+              <div class="col-12 grid-margin">
+                <div class="card">
+                  <div class="card-body">
+                    <form method="GET" action="/admins" class="d-flex mb-3" style="max-width:350px;">
+                      <input type="text" name="search" class="form-control me-2" placeholder="Search name or email" value="<%= search %>">
+                      <button class="btn btn-outline-primary" type="submit"><i class="mdi mdi-magnify"></i></button>
+                    </form>
+                    <div class="table-responsive">
+                      <table class="table">
+                        <thead>
+                          <tr>
+                            <th>Photo</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Joined</th>
+                            <th>Actions</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <% if (admins.length === 0) { %>
+                          <tr><td colspan="7" class="text-center text-muted">No admins found.</td></tr>
+                          <% } %>
+                          <% admins.forEach(function(a) { %>
+                          <tr>
+                            <td><img src="<%= a.profileImage || '/assets/images/avatar/face1.jpg' %>" style="width:36px;height:36px;object-fit:cover;border-radius:50%;" alt="image"></td>
+                            <td><%= a.name %></td>
+                            <td><%= a.email %></td>
+                            <td class="text-capitalize"><label class="badge badge-gradient-info"><%= a.role %></label></td>
+                            <td>
+                              <form action="/admins/<%= a._id %>/status?_method=PATCH" method="POST" class="d-inline">
+                                <input type="hidden" name="_method" value="PATCH">
+                                <button type="submit" class="badge border-0 <%= a.status === 'active' ? 'badge-gradient-success' : 'badge-gradient-danger' %>" style="cursor:pointer;"><%= a.status.toUpperCase() %></button>
+                              </form>
+                            </td>
+                            <td><%= new Date(a.createdAt).toDateString() %></td>
+                            <td>
+                              <a href="/admins/view/<%= a._id %>" class="btn btn-sm btn-outline-info me-1" title="View"><i class="mdi mdi-eye"></i></a>
+                              <a href="/admins/edit/<%= a._id %>" class="btn btn-sm btn-outline-primary me-1" title="Edit"><i class="mdi mdi-pencil"></i></a>
+                              <form action="/admins/<%= a._id %>?_method=DELETE" method="POST" class="d-inline js-delete-form">
+                                <input type="hidden" name="_method" value="DELETE">
+                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete"><i class="mdi mdi-delete"></i></button>
+                              </form>
+                            </td>
+                          </tr>
+                          <% }); %>
+                        </tbody>
+                      </table>
+                    </div>
+                    <%- include('../partials/pagination', { extraQuery: search ? '&search=' + search : '' }) %>
+                  </div>
+                </div>
+              </div>
+            </div>
+<%- include('../partials/footer') %>

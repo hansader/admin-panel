@@ -1,0 +1,19 @@
+<% function toArray(msg) { return Array.isArray(msg) ? msg : (msg ? [msg] : []); } %>
+<% const successMsgs = toArray(success_msg); %>
+<% const errorMsgs = toArray(error_msg); %>
+<% if (successMsgs.length) { %>
+  <% successMsgs.forEach(function(msg) { %>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <i class="mdi mdi-check-circle me-2"></i><%= msg %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% }); %>
+<% } %>
+<% if (errorMsgs.length) { %>
+  <% errorMsgs.forEach(function(msg) { %>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      <i class="mdi mdi-alert-circle me-2"></i><%= msg %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% }); %>
+<% } %>

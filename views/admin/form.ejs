@@ -1,0 +1,59 @@
+<%- include('../partials/header') %>
+            <div class="page-header">
+              <h3 class="page-title">
+                <span class="page-title-icon bg-gradient-primary text-white me-2">
+                  <i class="mdi mdi-account-plus"></i>
+                </span> <%= admin ? 'Edit Admin' : 'Add Admin' %>
+              </h3>
+              <a href="/admins" class="btn btn-outline-secondary">Back to List</a>
+            </div>
+            <div class="row">
+              <div class="col-md-7 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <form action="<%= admin ? '/admins/edit/' + admin._id + '?_method=PUT' : '/admins/add' %>" method="POST" enctype="multipart/form-data">
+                      <% if (admin) { %><input type="hidden" name="_method" value="PUT"><% } %>
+                      <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="name" class="form-control" value="<%= admin ? admin.name : '' %>" required>
+                      </div>
+                      <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" class="form-control" value="<%= admin ? admin.email : '' %>" required>
+                      </div>
+                      <div class="form-group">
+                        <label>Phone</label>
+                        <input type="text" name="phone" class="form-control" value="<%= admin ? admin.phone : '' %>">
+                      </div>
+                      <div class="form-group position-relative">
+                        <label>Password <%= admin ? '(leave blank to keep unchanged)' : '' %></label>
+                        <input type="password" name="password" id="adminPassword" class="form-control" <%= admin ? '' : 'required' %>>
+                        <i class="mdi mdi-eye-outline password-toggle-icon" data-target="adminPassword" style="position:absolute; right:15px; top:38px; cursor:pointer;"></i>
+                      </div>
+                      <div class="form-group">
+                        <label>Role</label>
+                        <select name="role" class="form-select" required>
+                          <% ['superadmin','admin','manager','employee'].forEach(function(r) { %>
+                          <option value="<%= r %>" <%= admin && admin.role === r ? 'selected' : '' %>><%= r.charAt(0).toUpperCase() + r.slice(1) %></option>
+                          <% }); %>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label>Status</label>
+                        <select name="status" class="form-select">
+                          <option value="active" <%= admin && admin.status === 'active' ? 'selected' : '' %>>Active</option>
+                          <option value="inactive" <%= admin && admin.status === 'inactive' ? 'selected' : '' %>>Inactive</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label>Profile Image</label>
+                        <input type="file" name="profileImage" class="form-control js-image-input" data-preview="adminImgPreview" accept="image/*">
+                        <img id="adminImgPreview" src="<%= admin && admin.profileImage ? admin.profileImage : '' %>" class="mt-2" style="max-height:100px; <%= admin && admin.profileImage ? '' : 'display:none;' %>">
+                      </div>
+                      <button type="submit" class="btn btn-gradient-primary"><%= admin ? 'Update Admin' : 'Create Admin' %></button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+<%- include('../partials/footer') %>

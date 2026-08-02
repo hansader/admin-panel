@@ -1,0 +1,168 @@
+<%- include('../partials/header') %>
+            <div class="page-header">
+              <h3 class="page-title">
+                <span class="page-title-icon bg-gradient-primary text-white me-2">
+                  <i class="mdi mdi-package-variant"></i>
+                </span> <%= product ? 'Edit Product' : 'Add Product' %>
+              </h3>
+              <a href="/products" class="btn btn-outline-secondary">Back to List</a>
+            </div>
+            <div class="row">
+              <div class="col-md-9 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <form action="<%= product ? '/products/edit/' + product._id + '?_method=PUT' : '/products/add' %>" method="POST" enctype="multipart/form-data">
+                      <% if (product) { %><input type="hidden" name="_method" value="PUT"><% } %>
+
+                      <div class="row">
+                        <div class="col-md-4 form-group">
+                          <label>Category</label>
+                          <select name="category" id="categorySelect" class="form-select" required>
+                            <option value="">Select Category</option>
+                            <% categories.forEach(function(c) { %>
+                            <option value="<%= c._id %>" <%= product && String(product.category._id || product.category) === String(c._id) ? 'selected' : '' %>><%= c.name %></option>
+                            <% }); %>
+                          </select>
+                        </div>
+                        <div class="col-md-4 form-group">
+                          <label>Sub Category</label>
+                          <select name="subCategory" id="subCategorySelect" class="form-select">
+                            <option value="">Select Sub Category</option>
+                            <% subCategories.forEach(function(sc) { %>
+                            <option value="<%= sc._id %>" <%= product && product.subCategory && String(product.subCategory._id || product.subCategory) === String(sc._id) ? 'selected' : '' %>><%= sc.name %></option>
+                            <% }); %>
+                          </select>
+                        </div>
+                        <div class="col-md-4 form-group">
+                          <label>Extra Sub Category</label>
+                          <select name="extraSubCategory" id="extraSubCategorySelect" class="form-select">
+                            <option value="">Select Extra Sub Category</option>
+                            <% extraSubCategories.forEach(function(es) { %>
+                            <option value="<%= es._id %>" <%= product && product.extraSubCategory && String(product.extraSubCategory._id || product.extraSubCategory) === String(es._id) ? 'selected' : '' %>><%= es.name %></option>
+                            <% }); %>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div class="row">
+                        <div class="col-md-6 form-group">
+                          <label>Product Name</label>
+                          <input type="text" name="name" class="form-control" value="<%= product ? product.name : '' %>" required>
+                        </div>
+                        <div class="col-md-6 form-group">
+                          <label>Brand</label>
+                          <input type="text" name="brand" class="form-control" value="<%= product ? product.brand : '' %>">
+                        </div>
+                      </div>
+
+                      <div class="row">
+                        <div class="col-md-3 form-group">
+                          <label>Price ($)</label>
+                          <input type="number" step="0.01" min="0" name="price" class="form-control" value="<%= product ? product.price : '' %>" required>
+                        </div>
+                        <div class="col-md-3 form-group">
+                          <label>Discount (%)</label>
+                          <input type="number" step="0.01" min="0" max="100" name="discount" class="form-control" value="<%= product ? product.discount : 0 %>">
+                        </div>
+                        <div class="col-md-3 form-group">
+                          <label>Stock</label>
+                          <input type="number" min="0" name="stock" class="form-control" value="<%= product ? product.stock : '' %>" required>
+                        </div>
+                        <div class="col-md-3 form-group">
+                          <label>SKU</label>
+                          <input type="text" name="sku" class="form-control" value="<%= product ? product.sku : '' %>" required>
+                        </div>
+                      </div>
+
+                      <div class="form-group">
+                        <label>Description</label>
+                        <textarea name="description" rows="4" class="form-control"><%= product ? product.description : '' %></textarea>
+                      </div>
+
+                      <div class="form-group">
+                        <label>Status</label>
+                        <select name="status" class="form-select">
+                          <option value="active" <%= product && product.status === 'active' ? 'selected' : '' %>>Active</option>
+                          <option value="inactive" <%= product && product.status === 'inactive' ? 'selected' : '' %>>Inactive</option>
+                        </select>
+                      </div>
+
+                      <% if (product && product.images && product.images.length) { %>
+                      <div class="form-group">
+                        <label>Existing Images</label>
+                        <div class="d-flex flex-wrap gap-2">
+                          <% product.images.forEach(function(img, idx) { %>
+                          <div class="position-relative" style="width:90px;">
+                            <img src="<%= img %>" style="width:90px;height:90px;object-fit:cover;border-radius:6px;" alt="product image">
+                            <label class="d-block text-center small mt-1">
+                              <input type="checkbox" name="removeImages" value="<%= img %>"> Remove
+                            </label>
+                          </div>
+                          <% }); %>
+                        </div>
+                      </div>
+                      <% } %>
+
+                      <div class="form-group">
+                        <label>Upload Images <%= product ? '(add more)' : '(up to 6)' %></label>
+                        <input type="file" name="images" class="form-control" accept="image/*" multiple>
+                      </div>
+
+                      <button type="submit" class="btn btn-gradient-primary"><%= product ? 'Update Product' : 'Create Product' %></button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <script>
+              (function() {
+                const categorySelect = document.getElementById('categorySelect');
+                const subCategorySelect = document.getElementById('subCategorySelect');
+                const extraSubCategorySelect = document.getElementById('extraSubCategorySelect');
+
+                function fillSelect(select, items, placeholder) {
+                  select.innerHTML = '<option value="">' + placeholder + '</option>';
+                  items.forEach(function(item) {
+                    const opt = document.createElement('option');
+                    opt.value = item._id;
+                    opt.textContent = item.name;
+                    select.appendChild(opt);
+                  });
+                }
+
+                if (categorySelect) {
+                  categorySelect.addEventListener('change', function() {
+                    const categoryId = this.value;
+                    extraSubCategorySelect.innerHTML = '<option value="">Select Extra Sub Category</option>';
+                    if (!categoryId) {
+                      subCategorySelect.innerHTML = '<option value="">Select Sub Category</option>';
+                      return;
+                    }
+                    fetch('/api/sub-categories-by-category/' + categoryId)
+                      .then(function(r) { return r.json(); })
+                      .then(function(data) {
+                        if (data.success) fillSelect(subCategorySelect, data.subCategories, 'Select Sub Category');
+                      })
+                      .catch(function() {});
+                  });
+                }
+
+                if (subCategorySelect) {
+                  subCategorySelect.addEventListener('change', function() {
+                    const subCategoryId = this.value;
+                    if (!subCategoryId) {
+                      extraSubCategorySelect.innerHTML = '<option value="">Select Extra Sub Category</option>';
+                      return;
+                    }
+                    fetch('/api/extra-sub-categories-by-subcategory/' + subCategoryId)
+                      .then(function(r) { return r.json(); })
+                      .then(function(data) {
+                        if (data.success) fillSelect(extraSubCategorySelect, data.extraSubCategories, 'Select Extra Sub Category');
+                      })
+                      .catch(function() {});
+                  });
+                }
+              })();
+            </script>
+<%- include('../partials/footer') %>

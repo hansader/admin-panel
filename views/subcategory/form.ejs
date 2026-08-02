@@ -1,0 +1,51 @@
+<%- include('../partials/header') %>
+            <div class="page-header">
+              <h3 class="page-title">
+                <span class="page-title-icon bg-gradient-primary text-white me-2">
+                  <i class="mdi mdi-shape-outline"></i>
+                </span> <%= subCategory ? 'Edit Sub Category' : 'Add Sub Category' %>
+              </h3>
+              <a href="/sub-categories" class="btn btn-outline-secondary">Back to List</a>
+            </div>
+            <div class="row">
+              <div class="col-md-7 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <form action="<%= subCategory ? '/sub-categories/edit/' + subCategory._id + '?_method=PUT' : '/sub-categories/add' %>" method="POST" enctype="multipart/form-data">
+                      <% if (subCategory) { %><input type="hidden" name="_method" value="PUT"><% } %>
+                      <div class="form-group">
+                        <label>Category</label>
+                        <select name="category" id="categorySelect" class="form-select" required>
+                          <option value="">Select Category</option>
+                          <% categories.forEach(function(c) { %>
+                          <option value="<%= c._id %>" <%= subCategory && String(subCategory.category._id || subCategory.category) === String(c._id) ? 'selected' : '' %>><%= c.name %></option>
+                          <% }); %>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label>Sub Category Name</label>
+                        <input type="text" name="name" class="form-control" value="<%= subCategory ? subCategory.name : '' %>" required>
+                      </div>
+                      <div class="form-group">
+                        <label>Description</label>
+                        <textarea name="description" rows="3" class="form-control"><%= subCategory ? subCategory.description : '' %></textarea>
+                      </div>
+                      <div class="form-group">
+                        <label>Status</label>
+                        <select name="status" class="form-select">
+                          <option value="active" <%= subCategory && subCategory.status === 'active' ? 'selected' : '' %>>Active</option>
+                          <option value="inactive" <%= subCategory && subCategory.status === 'inactive' ? 'selected' : '' %>>Inactive</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label>Image</label>
+                        <input type="file" name="image" class="form-control js-image-input" data-preview="subCatImgPreview" accept="image/*">
+                        <img id="subCatImgPreview" src="<%= subCategory && subCategory.image ? subCategory.image : '' %>" class="mt-2" style="max-height:100px; <%= subCategory && subCategory.image ? '' : 'display:none;' %>">
+                      </div>
+                      <button type="submit" class="btn btn-gradient-primary"><%= subCategory ? 'Update' : 'Create' %></button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+<%- include('../partials/footer') %>

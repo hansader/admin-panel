@@ -1,0 +1,53 @@
+<%- include('../partials/header') %>
+            <div class="page-header">
+              <h3 class="page-title">
+                <span class="page-title-icon bg-gradient-primary text-white me-2">
+                  <i class="mdi mdi-package-variant"></i>
+                </span> Product Details
+              </h3>
+              <a href="/products" class="btn btn-outline-secondary">Back to List</a>
+            </div>
+            <div class="row">
+              <div class="col-md-5 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Images</h4>
+                    <div class="d-flex flex-wrap gap-2">
+                      <% if (product.images && product.images.length) { %>
+                        <% product.images.forEach(function(img) { %>
+                          <img src="<%= img %>" style="width:110px;height:110px;object-fit:cover;border-radius:6px;" alt="product image">
+                        <% }); %>
+                      <% } else { %>
+                        <img src="/assets/images/samples/e-commerce.png" style="width:110px;height:110px;object-fit:cover;border-radius:6px;" alt="placeholder">
+                      <% } %>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-7 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title"><%= product.name %></h4>
+                    <table class="table">
+                      <tbody>
+                        <tr><th>Brand</th><td><%= product.brand || '-' %></td></tr>
+                        <tr><th>SKU</th><td><%= product.sku %></td></tr>
+                        <tr><th>Category</th><td><%= product.category ? product.category.name : '-' %></td></tr>
+                        <tr><th>Sub Category</th><td><%= product.subCategory ? product.subCategory.name : '-' %></td></tr>
+                        <tr><th>Extra Sub Category</th><td><%= product.extraSubCategory ? product.extraSubCategory.name : '-' %></td></tr>
+                        <tr><th>Price</th><td>$<%= product.price.toFixed(2) %></td></tr>
+                        <tr><th>Discount</th><td><%= product.discount %>%</td></tr>
+                        <tr><th>Final Price</th><td>$<%= product.finalPrice %></td></tr>
+                        <tr><th>Stock</th><td><%= product.stock %></td></tr>
+                        <tr><th>Status</th><td><label class="badge <%= product.status === 'active' ? 'badge-gradient-success' : 'badge-gradient-danger' %>"><%= product.status.toUpperCase() %></label></td></tr>
+                        <tr><th>Added On</th><td><%= new Date(product.createdAt).toDateString() %></td></tr>
+                      </tbody>
+                    </table>
+                    <h5>Description</h5>
+                    <p><%= product.description || 'No description provided.' %></p>
+                    <a href="/products/edit/<%= product._id %>" class="btn btn-gradient-primary"><i class="mdi mdi-pencil"></i> Edit Product</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+<%- include('../partials/footer') %>

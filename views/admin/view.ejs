@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+            <div class="page-header">
+              <h3 class="page-title">
+                <span class="page-title-icon bg-gradient-primary text-white me-2">
+                  <i class="mdi mdi-account"></i>
+                </span> Admin Details
+              </h3>
+              <a href="/admins" class="btn btn-outline-secondary">Back to List</a>
+            </div>
+            <div class="row">
+              <div class="col-md-6 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body text-center">
+                    <img src="<%= admin.profileImage || '/assets/images/avatar/face1.jpg' %>" style="width:100px;height:100px;object-fit:cover;border-radius:50%;" class="mb-3" alt="image">
+                    <h4><%= admin.name %></h4>
+                    <p class="text-muted mb-1"><%= admin.email %></p>
+                    <p class="text-muted mb-1"><%= admin.phone || '-' %></p>
+                    <label class="badge badge-gradient-info text-capitalize"><%= admin.role %></label>
+                    <label class="badge <%= admin.status === 'active' ? 'badge-gradient-success' : 'badge-gradient-danger' %>"><%= admin.status.toUpperCase() %></label>
+                    <p class="text-muted mt-3 mb-0">Joined: <%= new Date(admin.createdAt).toDateString() %></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+<%- include('../partials/footer') %>

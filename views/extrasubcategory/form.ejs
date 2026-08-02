@@ -1,0 +1,60 @@
+<%- include('../partials/header') %>
+            <div class="page-header">
+              <h3 class="page-title">
+                <span class="page-title-icon bg-gradient-primary text-white me-2">
+                  <i class="mdi mdi-shape-plus"></i>
+                </span> <%= extraSubCategory ? 'Edit Extra Sub Category' : 'Add Extra Sub Category' %>
+              </h3>
+              <a href="/extra-sub-categories" class="btn btn-outline-secondary">Back to List</a>
+            </div>
+            <div class="row">
+              <div class="col-md-7 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <form action="<%= extraSubCategory ? '/extra-sub-categories/edit/' + extraSubCategory._id + '?_method=PUT' : '/extra-sub-categories/add' %>" method="POST" enctype="multipart/form-data">
+                      <% if (extraSubCategory) { %><input type="hidden" name="_method" value="PUT"><% } %>
+                      <div class="form-group">
+                        <label>Category</label>
+                        <select name="category" id="categorySelect" class="form-select" required>
+                          <option value="">Select Category</option>
+                          <% categories.forEach(function(c) { %>
+                          <option value="<%= c._id %>" <%= extraSubCategory && String(extraSubCategory.category._id || extraSubCategory.category) === String(c._id) ? 'selected' : '' %>><%= c.name %></option>
+                          <% }); %>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label>Sub Category</label>
+                        <select name="subCategory" id="subCategorySelect" class="form-select" required>
+                          <option value="">Select Sub Category</option>
+                          <% (subCategories || []).forEach(function(sc) { %>
+                          <option value="<%= sc._id %>" <%= extraSubCategory && String(extraSubCategory.subCategory._id || extraSubCategory.subCategory) === String(sc._id) ? 'selected' : '' %>><%= sc.name %></option>
+                          <% }); %>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label>Extra Sub Category Name</label>
+                        <input type="text" name="name" class="form-control" value="<%= extraSubCategory ? extraSubCategory.name : '' %>" required>
+                      </div>
+                      <div class="form-group">
+                        <label>Description</label>
+                        <textarea name="description" rows="3" class="form-control"><%= extraSubCategory ? extraSubCategory.description : '' %></textarea>
+                      </div>
+                      <div class="form-group">
+                        <label>Status</label>
+                        <select name="status" class="form-select">
+                          <option value="active" <%= extraSubCategory && extraSubCategory.status === 'active' ? 'selected' : '' %>>Active</option>
+                          <option value="inactive" <%= extraSubCategory && extraSubCategory.status === 'inactive' ? 'selected' : '' %>>Inactive</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label>Image</label>
+                        <input type="file" name="image" class="form-control js-image-input" data-preview="escImgPreview" accept="image/*">
+                        <img id="escImgPreview" src="<%= extraSubCategory && extraSubCategory.image ? extraSubCategory.image : '' %>" class="mt-2" style="max-height:100px; <%= extraSubCategory && extraSubCategory.image ? '' : 'display:none;' %>">
+                      </div>
+                      <button type="submit" class="btn btn-gradient-primary"><%= extraSubCategory ? 'Update' : 'Create' %></button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+<%- include('../partials/footer') %>

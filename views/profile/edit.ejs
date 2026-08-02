@@ -1,0 +1,40 @@
+<%- include('../partials/header') %>
+            <div class="page-header">
+              <h3 class="page-title">
+                <span class="page-title-icon bg-gradient-primary text-white me-2">
+                  <i class="mdi mdi-account-circle"></i>
+                </span> Edit Profile
+              </h3>
+              <a href="/profile" class="btn btn-outline-secondary">Back to Profile</a>
+            </div>
+            <div class="row">
+              <div class="col-md-7 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <form action="/profile/edit?_method=PUT" method="POST" enctype="multipart/form-data">
+                      <input type="hidden" name="_method" value="PUT">
+                      <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="name" class="form-control" value="<%= admin.name %>" required>
+                      </div>
+                      <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" class="form-control" value="<%= admin.email %>" disabled>
+                        <small class="text-muted">Email cannot be changed. Contact Super Admin if needed.</small>
+                      </div>
+                      <div class="form-group">
+                        <label>Phone</label>
+                        <input type="text" name="phone" class="form-control" value="<%= admin.phone || '' %>">
+                      </div>
+                      <div class="form-group">
+                        <label>Profile Picture</label>
+                        <input type="file" name="profileImage" class="form-control js-image-input" data-preview="profileImgPreview" accept="image/*">
+                        <img id="profileImgPreview" src="<%= admin.profileImage || '' %>" class="mt-2" style="max-height:100px; <%= admin.profileImage ? '' : 'display:none;' %>">
+                      </div>
+                      <button type="submit" class="btn btn-gradient-primary">Update Profile</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+<%- include('../partials/footer') %>
